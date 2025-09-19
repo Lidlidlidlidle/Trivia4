@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Trivia Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f5;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .question {
+      background: #fff;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .question p {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    label {
+      display: block;
+      background: #eee;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    input[type="radio"] {
+      margin-right: 10px;
+      transform: scale(1.2);
+    }
+    button {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      font-size: 18px;
+      margin-top: 20px;
+      background: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #result {
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Study Trivia Game</h1>
+    <form id="quizForm"></form>
+    <button type="button" onclick="checkAnswers()">Submit</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "What departments are surgical departments usually accessible to?",
+        options: ["ICU, ED, CSPD, L&D", "Radiology, Pharmacy, Cafeteria", "Gift Shop, ICU, Parking", "ICU only"],
+        answer: 0
+      },
+      {
+        q: "What is one purpose of the surgery department design?",
+        options: ["Control traffic patterns and prevent SSIs", "Store patient files", "Provide food services", "Entertainment"],
+        answer: 0
+      },
+      {
+        q: "What is the racetrack OR design?",
+        options: ["ORs around a central core", "ORs in a straight line", "Randomly placed ORs", "Circular waiting rooms"],
+        answer: 0
+      },
+      {
+        q: "What temperature range should the OR be maintained at?",
+        options: ["68–73°F", "60–65°F", "75–80°F", "55–60°F"],
+        answer: 0
+      },
+      {
+        q: "According to ANSI, what is the correct humidity range in the OR?",
+        options: ["20–60%", "10–20%", "70–80%", "0–10%"],
+        answer: 0
+      },
+      {
+        q: "Which of the following is an unrestricted area?",
+        options: ["PACU", "OR Suite", "Sterile storage", "Substerile room"],
+        answer: 0
+      },
+      {
+        q: "What happens in the preoperative holding area?",
+        options: ["Patient preparation with IV and monitoring devices", "Patient discharge", "Surgical counts", "Specimen testing"],
+        answer: 0
+      },
+      {
+        q: "Where does a patient recover after surgery?",
+        options: ["PACU", "ICU", "Radiology", "Lab"],
+        answer: 0
+      },
+      {
+        q: "What devices are commonly used in the PACU?",
+        options: ["ECG monitor, pulse oximeter, BP cuff", "MRI, CT scan, X-ray", "Surgical lasers", "Defibrillator only"],
+        answer: 0
+      },
+      {
+        q: "What department handles blood gas monitoring?",
+        options: ["Laboratory", "Radiology", "Pathology", "Environmental Services"],
+        answer: 0
+      },
+      {
+        q: "Which imaging tool is a mobile fluoroscope?",
+        options: ["C-arm", "MRI", "CT", "PET"],
+        answer: 0
+      },
+      {
+        q: "Who supervises sterile technique around radiology equipment?",
+        options: ["CST", "Radiology tech", "Patient", "Surgeon only"],
+        answer: 0
+      },
+      {
+        q: "Where are specimens sent for testing and diagnosis?",
+        options: ["Pathology", "CSPD", "Radiology", "PACU"],
+        answer: 0
+      },
+      {
+        q: "What attire is required in semi-restricted areas?",
+        options: ["Scrub suit, head cover, shoe cover", "Street clothes", "Only gloves", "Business attire"],
+        answer: 0
+      },
+      {
+        q: "What pressure system do decontamination rooms use?",
+        options: ["Negative pressure", "Positive pressure", "No airflow", "Laminar neutral pressure"],
+        answer: 0
+      },
+      {
+        q: "What is the size of a standard OR?",
+        options: ["400–600 sq ft", "100–200 sq ft", "1000 sq ft", "50–100 sq ft"],
+        answer: 0
+      },
+      {
+        q: "What color is oxygen gas outlet?",
+        options: ["Green", "Blue", "Yellow", "Black"],
+        answer: 0
+      },
+      {
+        q: "How many suction outlets are required in the OR?",
+        options: ["2", "1", "4", "None"],
+        answer: 0
+      },
+      {
+        q: "What prevents airborne bacteria when OR doors open?",
+        options: ["Laminar airflow with positive pressure", "Vacuum suction", "UV lights", "Closed cabinets"],
+        answer: 0
+      },
+      {
+        q: "What is the minimum number of air exchanges in an OR?",
+        options: ["15", "5", "30", "50"],
+        answer: 0
+      },
+      {
+        q: "What is used to record surgical counts?",
+        options: ["Whiteboard", "Cabinets", "Computer", "Kick bucket"],
+        answer: 0
+      },
+      {
+        q: "What is the function of a Mayo stand?",
+        options: ["Small stand close to the operative field", "Transport patients", "Hold linen", "Monitor vital signs"],
+        answer: 0
+      },
+      {
+        q: "What type of container is used for soiled counted sponges?",
+        options: ["Kick bucket with biohazard bag", "Sharps container", "Trash can", "Sterile basin"],
+        answer: 0
+      },
+      {
+        q: "Which hazard is caused by X-ray exposure?",
+        options: ["Ionizing radiation", "Electrical shock", "Noise hazard", "Ergonomic strain"],
+        answer: 0
+      },
+      {
+        q: "Which three factors reduce radiation exposure?",
+        options: ["Time, shielding, distance", "Speed, weight, angle", "Heat, light, water", "Gloves, gown, mask"],
+        answer: 0
+      },
+      {
+        q: "Which device converts electrical current into thermal heat?",
+        options: ["ESU (Bovie unit)", "C-arm", "ECG monitor", "Suction canister"],
+        answer: 0
+      },
+      {
+        q: "What three elements form the fire triangle?",
+        options: ["Ignition, oxygen, fuel", "Heat, water, smoke", "CO2, nitrogen, fire", "Pressure, time, friction"],
+        answer: 0
+      },
+      {
+        q: "What does PASS stand for when using a fire extinguisher?",
+        options: ["Pull, Aim, Squeeze, Sweep", "Push, Adjust, Spray, Stop", "Pick, Aim, Shoot, Secure", "Place, Adjust, Sweep, Stop"],
+        answer: 0
+      },
+      {
+        q: "What does RACE stand for in fire response?",
+        options: ["Remove, Alert, Contain, Extinguish", "Run, Aim, Close, Exit", "Raise, Alert, Call, Evacuate", "Rescue, Adjust, Control, Escape"],
+        answer: 0
+      },
+      {
+        q: "What does LASER stand for?",
+        options: ["Light Amplification by the Stimulated Emission of Radiation", "Low Amplification System for Energy Radiation", "Light Absorption Stimulated Energy Reaction", "Laser is not an acronym"],
+        answer: 0
+      },
+      {
+        q: "What protective gear is required during laser use?",
+        options: ["Special laser goggles", "Regular eyeglasses", "Face mask only", "No protection"],
+        answer: 0
+      },
+      {
+        q: "What is the maximum tray weight limit for CST lifting?",
+        options: ["25 lbs", "10 lbs", "50 lbs", "100 lbs"],
+        answer: 0
+      },
+      {
+        q: "What is the safe way to lift heavy objects?",
+        options: ["Squat with back straight", "Bend at waist", "Twist while lifting", "Pull with arms only"],
+        answer: 0
+      },
+      {
+        q: "What type of allergy is IgE-mediated and can cause respiratory arrest?",
+        options: ["Type I latex allergy", "Type IV latex allergy", "Skin rash", "Hay fever"],
+        answer: 0
+      },
+      {
+        q: "What PPE should be worn when handling sharps?",
+        options: ["Double gloves", "Hair net only", "Scrub top only", "Lead apron"],
+        answer: 0
+      },
+      {
+        q: "What is the neutral zone in surgery?",
+        options: ["Sharps-only passing zone", "Sterile gown area", "Air pressure zone", "IV administration zone"],
+        answer: 0
+      },
+      {
+        q: "What is the first action after a sharps exposure?",
+        options: ["Alert team members", "Hide injury", "Continue working", "Ignore it"],
+        answer: 0
+      },
+      {
+        q: "What color bags are used for biohazard waste?",
+        options: ["Red", "Green", "Yellow", "Blue"],
+        answer: 0
+      },
+      {
+        q: "What are waste anesthetic gases?",
+        options: ["Vapors that escape from anesthesia machine/tubing", "Exhaled CO2", "Perfume vapors", "Oxygen leaks"],
+        answer: 0
+      },
+      {
+        q: "What is polymethyl methacrylate (PMMA) used as?",
+        options: ["Bone cement", "Sterilizer", "Disinfectant", "Antibiotic"],
+        answer: 0
+      },
+      {
+        q: "Which chemical preservative is toxic to the liver?",
+        options: ["Formalin", "Glutaraldehyde", "PMMA", "Hydrogen peroxide"],
+        answer: 0
+      },
+      {
+        q: "Which agency sets workplace safety standards?",
+        options: ["OSHA", "NIOSH", "ANSI", "NFPA"],
+        answer: 0
+      },
+      {
+        q: "Which organization sets standards for medical instrumentation?",
+        options: ["AAMI", "OSHA", "ASTM", "CDC"],
+        answer: 0
+      },
+      {
+        q: "What fire extinguisher type is used for electrical fires?",
+        options: ["Class C (Halon)", "Class A", "Class B", "Class D"],
+        answer: 0
+      },
+      {
+        q: "What is the main hazard of surgical plume?",
+        options: ["Odor and respiratory irritation", "Fire risk", "Cuts", "Radiation"],
+        answer: 0
+      },
+      {
+        q: "Which table is used for spinal procedures in prone position?",
+        options: ["Wilson or Jackson table", "C-arm table", "Hand table", "Orthopedic fracture table"],
+        answer: 0
+      },
+      {
+        q: "What item is used to hold sterile basins?",
+        options: ["Ring stand", "Kick bucket", "Mayo stand", "Back table"],
+        answer: 0
+      },
+      {
+        q: "Which OR furniture is for sterile field setup?",
+        options: ["Back table", "Prep stand", "Anesthesia cart", "Kick bucket"],
+        answer: 0
+      },
+      {
+        q: "What outlet color represents nitrous oxide?",
+        options: ["Blue", "Green", "Yellow", "Black"],
+        answer: 0
+      },
+      {
+        q: "How many air exchanges are recommended per hour in OR?",
+        options: ["20–25", "5–10", "50–60", "2–5"],
+        answer: 0
+      }
+    ];
+
+    // Shuffle array
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    const shuffledQuestions = shuffle([...questions]);
+
+    const form = document.getElementById("quizForm");
+    shuffledQuestions.forEach((item, index) => {
+      const qDiv = document.createElement("div");
+      qDiv.className = "question";
+      qDiv.innerHTML = `<p>${index + 1}. ${item.q}</p>`;
+      item.options.forEach((opt, i) => {
+        const id = `q${index}_opt${i}`;
+        qDiv.innerHTML += `
+          <label>
+            <input type="radio" name="q${index}" value="${i}" id="${id}"> ${opt}
+          </label>
+        `;
+      });
+      form.appendChild(qDiv);
+    });
+
+    function checkAnswers() {
+      let score = 0;
+      shuffledQuestions.forEach((item, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        if (selected && parseInt(selected.value) === item.answer) {
+          score++;
+        }
+      });
+      document.getElementById("result").innerText = `You scored ${score} out of ${shuffledQuestions.length}`;
+    }
+  </script>
+</body>
+</html>
